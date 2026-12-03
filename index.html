@@ -180,7 +180,7 @@
     </div>
     <div class="meta">
       <span class="pill"><strong>4</strong> Gruppen</span>
-      <span class="pill"><strong>10</strong> Tickets</span>
+      <span class="pill"><strong>14</strong> Tickets</span>
       <span class="pill"><strong>38</strong> gemergte PRs</span>
       <span class="pill">Stand <strong>03.12.</strong></span>
     </div>
@@ -258,19 +258,23 @@
     { ico: "🌍", label: "Regionen-Liste", phase: "Features" },
     { ico: "📊", label: "Statistik pro Region", phase: "Features" },
     { ico: "🧭", label: "Bevölkerungsdichte Top 10", phase: "Features" },
+    { ico: "🆚", label: "Länder-Vergleich", phase: "Features" },
+    { ico: "🔗", label: "Mehr aus dieser Region", phase: "Features" },
+    { ico: "↕️", label: "Sortierung &amp; Pagination", phase: "Features" },
+    { ico: "⭐", label: "Favoriten", phase: "Features" },
   ];
   const groups = [
     { id: 1, color: "#1f9d8f", members: ["Miriam", "Hanjo", "Ibrahim"], prs: 13, commits: 31,
-      status: [D,D,D,D,D,D,D,D,D,D], lead: true,
+      status: [D,D,D,D,D,D,D,D,D,D,O,O,O,O], lead: true,
       closes: ["2026-12-02T09:11:24Z","2026-12-02T09:38:56Z","2026-12-02T10:41:12Z","2026-12-02T12:35:40Z","2026-12-02T13:16:46Z","2026-12-02T13:33:17Z","2026-12-03T09:53:18Z","2026-12-03T10:10:32Z","2026-12-03T11:05:50Z","2026-12-03T11:31:45Z"] },
     { id: 2, color: "#e0813a", members: ["Antonio", "Valerii", "Adria", "Kristin"], prs: 8, commits: 22,
-      status: [D,D,D,D,D,D,D,D,O,R],
+      status: [D,D,D,D,D,D,D,D,O,R,O,O,O,O],
       closes: ["2026-12-02T09:38:39Z","2026-12-02T09:56:56Z","2026-12-02T09:57:05Z","2026-12-02T12:17:53Z","2026-12-02T12:17:56Z","2026-12-02T14:18:47Z","2026-12-02T15:23:56Z","2026-12-03T09:36:00Z"] },
     { id: 3, color: "#6f6bd6", members: ["Maximilian", "Kevin", "Erol", "Bilal"], prs: 8, commits: 17,
-      status: [D,D,D,D,D,D,D,D,O,O],
+      status: [D,D,D,D,D,D,D,D,O,O,O,O,O,O],
       closes: ["2026-12-02T09:10:19Z","2026-12-02T10:11:12Z","2026-12-02T10:45:09Z","2026-12-02T11:17:09Z","2026-12-03T08:48:15Z","2026-12-03T10:16:28Z","2026-12-03T11:24:42Z","2026-12-03T11:36:38Z"] },
     { id: 4, color: "#c64b7a", members: ["Fabian", "Alexander", "Göksel", "Svenja"], prs: 9, commits: 16,
-      status: [D,D,D,D,D,D,D,D,O,D],
+      status: [D,D,D,D,D,D,D,D,O,D,O,O,O,O],
       closes: ["2026-12-02T09:51:17Z","2026-12-02T10:03:09Z","2026-12-02T10:59:29Z","2026-12-02T12:29:06Z","2026-12-02T12:59:53Z","2026-12-02T13:22:05Z","2026-12-03T08:16:27Z","2026-12-03T08:57:53Z","2026-12-03T11:04:28Z"] },
   ];
   const sym = { done: "✓", review: "◴", open: "" };
@@ -296,7 +300,7 @@
     body += "</tr>";
   });
   body += '<tr><td class="ticket" style="font-weight:600">Erledigt</td>';
-  groups.forEach(g => body += `<td class="grp score">${doneCount(g)}<small>/10</small></td>`);
+  groups.forEach(g => body += `<td class="grp score">${doneCount(g)}<small>/14</small></td>`);
   body += "</tr></tbody>";
   mt.innerHTML = head + body;
 
@@ -313,7 +317,7 @@
     return `<article class="card ${g.lead ? "lead" : ""}">
       <div class="card-top"><h3>Gruppe ${g.id}</h3>${badge}</div>
       <div class="prog"><i style="width:${pct}%;background:${g.color}"></i></div>
-      <div class="prog-label"><b>${done}</b> von 10 Tickets</div>
+      <div class="prog-label"><b>${done}</b> von 14 Tickets</div>
       <ul class="members">${mem}</ul>
       <div class="card-stats">
         <div class="stat"><div class="n">${g.prs}</div><div class="l">PRs</div></div>
@@ -341,7 +345,7 @@
   // --- Verlauf (Liniendiagramm) ---
   function renderChart() {
     const W = 820, H = 360, m = { l: 44, r: 16, t: 16, b: 40 };
-    const pw = W - m.l - m.r, ph = H - m.t - m.b, yMax = 10, HOUR = 3600000;
+    const pw = W - m.l - m.r, ph = H - m.t - m.b, yMax = 14, HOUR = 3600000;
     const cet = iso => Date.parse(iso) + HOUR;           // MEZ = UTC + 1 h
     const xMin = Date.UTC(2026, 11, 2, 9, 30);
     const xMax = Date.UTC(2026, 11, 3, 13, 0);
@@ -356,7 +360,7 @@
       svg.appendChild(n);
       return n;
     };
-    for (let v = 0; v <= yMax; v++) {
+    for (let v = 0; v <= yMax; v += 2) {
       el("line", { class: "grid", x1: m.l, y1: Y(v), x2: W - m.r, y2: Y(v) });
       el("text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end", class: "ylabel" }, v);
     }
