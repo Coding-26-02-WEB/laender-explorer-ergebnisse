@@ -181,7 +181,7 @@
     <div class="meta">
       <span class="pill"><strong>4</strong> Gruppen</span>
       <span class="pill"><strong>10</strong> Tickets</span>
-      <span class="pill"><strong>25</strong> gemergte PRs</span>
+      <span class="pill"><strong>29</strong> gemergte PRs</span>
       <span class="pill">Stand <strong>03.12.</strong></span>
     </div>
   </header>
@@ -260,18 +260,18 @@
     { ico: "🧭", label: "Bevölkerungsdichte Top 10", phase: "Features" },
   ];
   const groups = [
-    { id: 1, color: "#1f9d8f", members: ["Miriam", "Hanjo", "Ibrahim"], prs: 6, commits: 13,
-      status: [D,D,D,D,D,D,O,O,O,O],
-      closes: ["2026-12-02T09:11:24Z","2026-12-02T09:38:56Z","2026-12-02T10:41:12Z","2026-12-02T12:35:40Z","2026-12-02T13:16:46Z","2026-12-02T13:33:17Z"] },
-    { id: 2, color: "#e0813a", members: ["Antonio", "Valerii", "Adria", "Kristin"], prs: 7, commits: 20,
+    { id: 1, color: "#1f9d8f", members: ["Miriam", "Hanjo", "Ibrahim"], prs: 7, commits: 17,
       status: [D,D,D,D,D,D,D,O,O,O],
-      closes: ["2026-12-02T09:38:39Z","2026-12-02T09:56:56Z","2026-12-02T09:57:05Z","2026-12-02T12:17:53Z","2026-12-02T12:17:56Z","2026-12-02T14:18:47Z","2026-12-02T15:23:56Z"] },
-    { id: 3, color: "#6f6bd6", members: ["Maximilian", "Kevin", "Erol", "Bilal"], prs: 5, commits: 10,
+      closes: ["2026-12-02T09:11:24Z","2026-12-02T09:38:56Z","2026-12-02T10:41:12Z","2026-12-02T12:35:40Z","2026-12-02T13:16:46Z","2026-12-02T13:33:17Z","2026-12-03T09:53:18Z"] },
+    { id: 2, color: "#e0813a", members: ["Antonio", "Valerii", "Adria", "Kristin"], prs: 8, commits: 22,
+      status: [D,D,D,D,D,D,D,D,O,O], lead: true,
+      closes: ["2026-12-02T09:38:39Z","2026-12-02T09:56:56Z","2026-12-02T09:57:05Z","2026-12-02T12:17:53Z","2026-12-02T12:17:56Z","2026-12-02T14:18:47Z","2026-12-02T15:23:56Z","2026-12-03T09:36:00Z"] },
+    { id: 3, color: "#6f6bd6", members: ["Maximilian", "Kevin", "Erol", "Bilal"], prs: 6, commits: 12,
       status: [D,D,D,D,D,O,O,O,O,O],
       closes: ["2026-12-02T09:10:19Z","2026-12-02T10:11:12Z","2026-12-02T10:45:09Z","2026-12-02T11:17:09Z","2026-12-03T08:48:15Z"] },
-    { id: 4, color: "#c64b7a", members: ["Fabian", "Alexander", "Göksel", "Svenja"], prs: 7, commits: 12,
-      status: [D,D,D,D,D,D,D,R,O,O], lead: true,
-      closes: ["2026-12-02T09:51:17Z","2026-12-02T10:03:09Z","2026-12-02T10:59:29Z","2026-12-02T12:29:06Z","2026-12-02T12:59:53Z","2026-12-02T13:22:05Z","2026-12-03T08:16:27Z"] },
+    { id: 4, color: "#c64b7a", members: ["Fabian", "Alexander", "Göksel", "Svenja"], prs: 8, commits: 15,
+      status: [D,D,D,D,D,D,D,D,O,O],
+      closes: ["2026-12-02T09:51:17Z","2026-12-02T10:03:09Z","2026-12-02T10:59:29Z","2026-12-02T12:29:06Z","2026-12-02T12:59:53Z","2026-12-02T13:22:05Z","2026-12-03T08:16:27Z","2026-12-03T08:57:53Z"] },
   ];
   const sym = { done: "✓", review: "◴", open: "" };
   const cls = { done: "s-done", review: "s-review", open: "s-open" };
@@ -344,7 +344,7 @@
     const pw = W - m.l - m.r, ph = H - m.t - m.b, yMax = 7, HOUR = 3600000;
     const cet = iso => Date.parse(iso) + HOUR;           // MEZ = UTC + 1 h
     const xMin = Date.UTC(2026, 11, 2, 9, 30);
-    const xMax = Date.UTC(2026, 11, 3, 10, 30);
+    const xMax = Date.UTC(2026, 11, 3, 12, 0);
     const X = t => m.l + (t - xMin) / (xMax - xMin) * pw;
     const Y = v => m.t + ph - v / yMax * ph;
     const NS = "http://www.w3.org/2000/svg";
