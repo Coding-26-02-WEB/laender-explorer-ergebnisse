@@ -159,6 +159,34 @@
   .chart .ser { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
   .chart-legend { margin-top: 1rem; }
 
+  /* --- Replay / Rennen --- */
+  .replay-cta { margin-top: 2.6rem; text-align: center; }
+  .replay-btn { font-family: var(--body); font-size: 1rem; font-weight: 600; color: #fff; background: var(--accent); border: none; border-radius: 999px; padding: .9rem 1.8rem; cursor: pointer; box-shadow: var(--shadow); display: inline-flex; align-items: center; gap: .55rem; transition: transform .15s ease, filter .15s ease; }
+  .replay-btn:hover { transform: translateY(-1px); filter: brightness(1.07); }
+  .replay-btn:active { transform: translateY(0); }
+  .replay-hint { color: var(--muted); font-size: .82rem; margin: .65rem 0 0; }
+
+  .race { margin-top: 1.4rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem 1.4rem 1.5rem; box-shadow: var(--shadow); }
+  .race-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+  .race-clock { font-family: var(--display); font-size: 1.6rem; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .race-clock .d { color: var(--muted); font-size: 1rem; margin-right: .5rem; }
+  .race-ctrl { display: inline-flex; gap: .5rem; }
+  .race-ctrl button { font-family: var(--body); font-size: .8rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 8px; padding: .45rem .85rem; cursor: pointer; transition: background .12s ease, color .12s ease; }
+  .race-ctrl button:hover { background: var(--accent); color: #fff; }
+
+  .race-track { position: relative; }
+  .rrow { position: absolute; left: 0; right: 0; display: grid; grid-template-columns: 5.5rem 1fr; align-items: center; gap: .85rem; transition: transform .55s cubic-bezier(.4, 0, .2, 1); }
+  .rrow .rlabel { font-size: .9rem; font-weight: 600; text-align: right; color: var(--muted); white-space: nowrap; }
+  .rbar-wrap { height: 2.1rem; }
+  .rbar { height: 100%; border-radius: 7px; min-width: 2px; width: 0; display: flex; align-items: center; justify-content: flex-end; transition: width .25s linear; }
+  .rbar .rcount { color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; font-size: .95rem; padding: 0 .6rem; text-shadow: 0 1px 2px #0004; }
+  .rrow.bump .rbar { animation: rbump .45s ease; }
+  @keyframes rbump { 0% { filter: brightness(1); } 28% { filter: brightness(1.45); transform: translateX(2px); } 100% { filter: brightness(1); transform: translateX(0); } }
+  .rrow.winner .rlabel::before { content: "👑 "; }
+
+  .race-timeline { height: 5px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 1.3rem; }
+  .race-timeline > i { display: block; height: 100%; background: var(--accent); width: 0; border-radius: 999px; }
+
   footer { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1rem; color: var(--muted); font-size: .78rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
 
   @media (max-width: 680px) {
@@ -237,6 +265,23 @@
         <div id="commit-bars"></div>
       </div>
     </div>
+  </section>
+
+  <section class="replay-cta" id="replay-cta">
+    <button class="replay-btn" id="race-toggle">▶ Fortschritt als Rennen abspielen</button>
+    <p class="replay-hint">Der Ticket-Fortschritt aller Gruppen über die zwei Projekttage — als animiertes Rennen.</p>
+  </section>
+
+  <section class="race" id="race" hidden aria-label="Animierter Verlauf des Fortschritts">
+    <div class="race-head">
+      <div class="race-clock" id="race-clock"></div>
+      <div class="race-ctrl">
+        <button id="race-pause">⏸ Pause</button>
+        <button id="race-replay">↺ Nochmal</button>
+      </div>
+    </div>
+    <div class="race-track" id="race-track"></div>
+    <div class="race-timeline"><i id="race-tl"></i></div>
   </section>
 
   <footer>
@@ -385,6 +430,92 @@
     ).join("");
   }
   renderChart();
+
+  // --- Replay: Bar-Chart-Race des Fortschritts ---
+  (function () {
+    const HOUR = 3600000;
+    const tMin = Date.UTC(2026, 11, 2, 9, 30);     // erster Merge-Vormittag (MEZ)
+    const tMax = Date.UTC(2026, 11, 3, 15, 30);    // Ende Tag 2
+    const DURATION = 16000;                         // ~16 s für die ~30 h Timeline
+    const cet = iso => Date.parse(iso) + HOUR;      // MEZ = UTC + 1 h
+    const times = groups.map(g => g.closes.slice().map(cet).sort((a, b) => a - b));
+    const maxDone = Math.max(...times.map(t => t.length), 1);
+    const ROW = 54;                                 // px pro Zeile (inkl. Abstand)
+
+    const cta = document.getElementById("replay-cta");
+    const panel = document.getElementById("race");
+    const track = document.getElementById("race-track");
+    const clockEl = document.getElementById("race-clock");
+    const tlEl = document.getElementById("race-tl");
+    const pauseBtn = document.getElementById("race-pause");
+    const replayBtn = document.getElementById("race-replay");
+    track.style.height = groups.length * ROW + "px";
+
+    const rows = groups.map((g, i) => {
+      const el = document.createElement("div");
+      el.className = "rrow";
+      el.innerHTML = `<span class="rlabel">Gruppe ${g.id}</span>
+        <div class="rbar-wrap"><div class="rbar" style="background:${g.color}"><span class="rcount">0</span></div></div>`;
+      track.appendChild(el);
+      return { g, i, el, bar: el.querySelector(".rbar"), count: el.querySelector(".rcount"), prev: -1, c: 0, last: tMin };
+    });
+
+    const pad = n => String(n).padStart(2, "0");
+    const fmt = T => { const d = new Date(T); return { date: `${d.getUTCDate()}.${d.getUTCMonth() + 1}.`, time: `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}` }; };
+
+    let running = false, done = false, elapsed = 0, last = null;
+
+    function draw(T) {
+      const f = fmt(T);
+      clockEl.innerHTML = `<span class="d">${f.date}</span>${f.time}`;
+      rows.forEach(r => {
+        let c = 0; const ts = times[r.i];
+        while (c < ts.length && ts[c] <= T) c++;
+        r.c = c;
+        r.last = c > 0 ? ts[c - 1] : tMin;
+        r.bar.style.width = c / maxDone * 100 + "%";
+        r.count.textContent = c;
+        if (r.prev !== -1 && c > r.prev) { r.el.classList.remove("bump"); void r.el.offsetWidth; r.el.classList.add("bump"); }
+        r.prev = c;
+      });
+      rows.slice().sort((a, b) => b.c - a.c || a.last - b.last || a.g.id - b.g.id)
+        .forEach((r, rank) => { r.el.style.transform = `translateY(${rank * ROW}px)`; });
+    }
+
+    function tick(now) {
+      if (!running) return;
+      if (last != null) elapsed += now - last;
+      last = now;
+      const p = Math.min(elapsed / DURATION, 1);
+      draw(tMin + p * (tMax - tMin));
+      tlEl.style.width = p * 100 + "%";
+      if (p < 1) { requestAnimationFrame(tick); }
+      else { running = false; done = true; finish(); }
+    }
+
+    function finish() {
+      rows.forEach(r => r.el.classList.remove("winner"));
+      rows.slice().sort((a, b) => b.c - a.c || a.last - b.last)[0].el.classList.add("winner");
+      pauseBtn.textContent = "↺ Nochmal";
+    }
+
+    function reset() {
+      elapsed = 0; done = false; last = null;
+      rows.forEach(r => { r.prev = -1; r.el.classList.remove("winner", "bump"); });
+      draw(tMin); tlEl.style.width = "0%";
+    }
+
+    function play() { if (running) return; running = true; last = null; pauseBtn.textContent = "⏸ Pause"; requestAnimationFrame(tick); }
+    function pause() { running = false; last = null; pauseBtn.textContent = "▶ Weiter"; }
+
+    pauseBtn.onclick = () => { if (done) { reset(); play(); } else if (running) pause(); else play(); };
+    replayBtn.onclick = () => { reset(); play(); };
+    document.getElementById("race-toggle").onclick = () => {
+      cta.hidden = true; panel.hidden = false;
+      reset(); play();
+      panel.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+  })();
 </script>
 </body>
 </html>
