@@ -204,12 +204,12 @@
     <div>
       <p class="eyebrow">Projektwoche · Batch CODING-26-02</p>
       <h1>Länder-<span class="map">Explorer</span></h1>
-      <p class="sub">Full-Stack-App (Postgres · Express · React) nach dem Schichten-Muster — die Ergebnisse der fünf Gruppen auf einen Blick.</p>
+      <p class="sub">Full-Stack-App (Postgres · Express · React) nach dem Schichten-Muster — die Ergebnisse der vier Gruppen auf einen Blick.</p>
     </div>
     <div class="meta">
       <span class="pill"><strong>4</strong> Gruppen</span>
       <span class="pill"><strong>14</strong> Tickets</span>
-      <span class="pill"><strong>44</strong> gemergte PRs</span>
+      <span class="pill"><strong>51</strong> gemergte PRs</span>
       <span class="pill">Stand <strong>03.12.</strong></span>
     </div>
   </header>
@@ -243,7 +243,7 @@
   <section>
     <div class="sec-head">
       <h2>Die Gruppen</h2>
-      <span class="sec-note">Fortschritt = erledigte der 10 Tickets.</span>
+      <span class="sec-note">Fortschritt = erledigte der 14 Tickets.</span>
     </div>
     <div class="cards" id="cards"></div>
   </section>
@@ -309,18 +309,18 @@
     { ico: "⭐", label: "Favoriten", phase: "Features" },
   ];
   const groups = [
-    { id: 1, color: "#1f9d8f", members: ["Miriam", "Hanjo", "Ibrahim"], prs: 13, commits: 31,
-      status: [D,D,D,D,D,D,D,D,D,D,O,O,R,O],
-      closes: ["2026-12-02T09:11:24Z","2026-12-02T09:38:56Z","2026-12-02T10:41:12Z","2026-12-02T12:35:40Z","2026-12-02T13:16:46Z","2026-12-02T13:33:17Z","2026-12-03T09:53:18Z","2026-12-03T10:10:32Z","2026-12-03T11:05:50Z","2026-12-03T11:31:45Z"] },
-    { id: 2, color: "#e0813a", members: ["Antonio", "Valerii", "Adria", "Kristin"], prs: 9, commits: 24,
-      status: [D,D,D,D,D,D,D,D,O,D,O,O,O,O],
+    { id: 1, color: "#1f9d8f", members: ["Miriam", "Hanjo", "Ibrahim"], prs: 15, commits: 35,
+      status: [D,D,D,D,D,D,D,D,D,D,D,O,D,O],
+      closes: ["2026-12-02T09:11:24Z","2026-12-02T09:38:56Z","2026-12-02T10:41:12Z","2026-12-02T12:35:40Z","2026-12-02T13:16:46Z","2026-12-02T13:33:17Z","2026-12-03T09:53:18Z","2026-12-03T10:10:32Z","2026-12-03T11:05:50Z","2026-12-03T11:31:45Z","2026-12-03T13:46:15Z","2026-12-03T16:13:03Z"] },
+    { id: 2, color: "#e0813a", members: ["Antonio", "Valerii", "Adria", "Kristin"], prs: 10, commits: 28,
+      status: [D,D,D,D,D,D,D,D,R,D,O,O,O,O],
       closes: ["2026-12-02T09:38:39Z","2026-12-02T09:56:56Z","2026-12-02T09:57:05Z","2026-12-02T12:17:53Z","2026-12-02T12:17:56Z","2026-12-02T14:18:47Z","2026-12-02T15:23:56Z","2026-12-03T09:36:00Z","2026-12-03T12:52:41Z"] },
-    { id: 3, color: "#6f6bd6", members: ["Maximilian", "Kevin", "Erol", "Bilal"], prs: 11, commits: 22,
-      status: [D,D,D,D,D,D,D,D,D,D,O,O,O,O],
-      closes: ["2026-12-02T09:10:19Z","2026-12-02T10:11:12Z","2026-12-02T10:45:09Z","2026-12-02T11:17:09Z","2026-12-03T08:48:15Z","2026-12-03T10:16:28Z","2026-12-03T11:24:42Z","2026-12-03T11:36:38Z","2026-12-03T12:43:16Z","2026-12-03T13:35:51Z"] },
-    { id: 4, color: "#c64b7a", members: ["Fabian", "Alexander", "Göksel", "Svenja"], prs: 11, commits: 20,
-      status: [D,D,D,D,D,D,D,D,D,D,R,D,R,O], lead: true,
-      closes: ["2026-12-02T09:51:17Z","2026-12-02T10:03:09Z","2026-12-02T10:59:29Z","2026-12-02T12:29:06Z","2026-12-02T12:59:53Z","2026-12-02T13:22:05Z","2026-12-03T08:16:27Z","2026-12-03T08:57:53Z","2026-12-03T11:04:28Z","2026-12-03T12:15:46Z","2026-12-03T13:31:23Z"] },
+    { id: 3, color: "#6f6bd6", members: ["Maximilian", "Kevin", "Erol", "Bilal"], prs: 12, commits: 24,
+      status: [D,D,D,D,D,D,D,D,D,D,D,O,O,O],
+      closes: ["2026-12-02T09:10:19Z","2026-12-02T10:11:12Z","2026-12-02T10:45:09Z","2026-12-02T11:17:09Z","2026-12-03T08:48:15Z","2026-12-03T10:16:28Z","2026-12-03T11:24:42Z","2026-12-03T11:36:38Z","2026-12-03T12:43:16Z","2026-12-03T13:35:51Z","2026-12-03T14:22:55Z"] },
+    { id: 4, color: "#c64b7a", members: ["Fabian", "Alexander", "Göksel", "Svenja"], prs: 14, commits: 37, lead: true,
+      status: [D,D,D,D,D,D,D,D,D,D,D,D,D,D],
+      closes: ["2026-12-02T09:51:17Z","2026-12-02T10:03:09Z","2026-12-02T10:59:29Z","2026-12-02T12:29:06Z","2026-12-02T12:59:53Z","2026-12-02T13:22:05Z","2026-12-03T08:16:27Z","2026-12-03T08:57:53Z","2026-12-03T11:04:28Z","2026-12-03T12:15:46Z","2026-12-03T13:31:23Z","2026-12-03T13:58:38Z","2026-12-03T14:36:46Z","2026-12-03T14:43:49Z"] },
   ];
   const sym = { done: "✓", review: "◴", open: "" };
   const cls = { done: "s-done", review: "s-review", open: "s-open" };
@@ -393,7 +393,7 @@
     const pw = W - m.l - m.r, ph = H - m.t - m.b, yMax = 14, HOUR = 3600000;
     const cet = iso => Date.parse(iso) + HOUR;           // MEZ = UTC + 1 h
     const xMin = Date.UTC(2026, 11, 2, 9, 30);
-    const xMax = Date.UTC(2026, 11, 3, 15, 30);
+    const xMax = Date.UTC(2026, 11, 3, 18, 0);
     const X = t => m.l + (t - xMin) / (xMax - xMin) * pw;
     const Y = v => m.t + ph - v / yMax * ph;
     const NS = "http://www.w3.org/2000/svg";
@@ -435,8 +435,8 @@
   (function () {
     const HOUR = 3600000;
     const tMin = Date.UTC(2026, 11, 2, 9, 30);     // erster Merge-Vormittag (MEZ)
-    const tMax = Date.UTC(2026, 11, 3, 15, 30);    // Ende Tag 2
-    const DURATION = 16000;                         // ~16 s für die ~30 h Timeline
+    const tMax = Date.UTC(2026, 11, 3, 18, 0);     // Ende Tag 2
+    const DURATION = 26000;                         // ~26 s für die ~30 h Timeline
     const cet = iso => Date.parse(iso) + HOUR;      // MEZ = UTC + 1 h
     const times = groups.map(g => g.closes.slice().map(cet).sort((a, b) => a - b));
     const maxDone = Math.max(...times.map(t => t.length), 1);
