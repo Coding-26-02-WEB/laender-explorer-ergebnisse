@@ -150,6 +150,15 @@
   .track > i.c-commit { background: var(--sand); }
   .barrow .val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; font-size: .9rem; }
 
+  /* --- Verlauf-Diagramm --- */
+  .chart-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.3rem 1.3rem; box-shadow: var(--shadow); }
+  .chart { width: 100%; height: auto; display: block; }
+  .chart text { fill: var(--muted); font-size: 12px; font-family: var(--body); }
+  .chart .ylabel { font-variant-numeric: tabular-nums; }
+  .chart .grid { stroke: var(--line); stroke-width: 1; }
+  .chart .ser { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .chart-legend { margin-top: 1rem; }
+
   footer { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1rem; color: var(--muted); font-size: .78rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
 
   @media (max-width: 680px) {
@@ -189,7 +198,17 @@
       <span><i class="dot" style="background:var(--good)"></i> fertig &amp; gemergt</span>
       <span><i class="dot" style="background:var(--warn)"></i> PR in Review</span>
       <span><i class="dot" style="background:var(--open)"></i> offen</span>
-      <span style="margin-left:auto"><i class="tag" style="color:var(--sand);border:1px solid var(--sand);border-radius:5px;padding:.05rem .3rem">neu</i> heute ergänzt (Zusatz-Tickets)</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Verlauf</h2>
+      <span class="sec-note">Kumuliert erledigte Tickets über die Zeit (Zeiten in MEZ).</span>
+    </div>
+    <div class="chart-panel">
+      <svg class="chart" id="chart" viewBox="0 0 820 360" role="img" aria-label="Erledigte Tickets pro Gruppe über die Zeit"></svg>
+      <div class="legend chart-legend" id="chart-legend"></div>
     </div>
   </section>
 
@@ -236,19 +255,23 @@
     { ico: "🪪", label: "Land nach ID", phase: "Features" },
     { ico: "🎲", label: "Zufälliges Land", phase: "Features" },
     { ico: "🏆", label: "Top 10", phase: "Features" },
-    { ico: "🌍", label: "Regionen-Liste", phase: "Features", neu: true },
-    { ico: "📊", label: "Statistik pro Region", phase: "Features", neu: true },
-    { ico: "🧭", label: "Bevölkerungsdichte Top 10", phase: "Features", neu: true },
+    { ico: "🌍", label: "Regionen-Liste", phase: "Features" },
+    { ico: "📊", label: "Statistik pro Region", phase: "Features" },
+    { ico: "🧭", label: "Bevölkerungsdichte Top 10", phase: "Features" },
   ];
   const groups = [
-    { id: 1, members: ["Miriam Sygusch", "Hanjo Winter", "Ibrahim El Rayan"], prs: 6, commits: 13,
-      status: [D,D,D,D,D,D,O,O,O,O] },
-    { id: 2, members: ["Antonio Danila", "Valerii Monakov", "Adria Gomez", "Kristin Bäßler"], prs: 7, commits: 20,
-      status: [D,D,D,D,D,D,D,O,O,O], lead: true },
-    { id: 3, members: ["Maximilian Wilhelm", "Kevin Kirchmeer", "Erol Szontkowski", "Bilal Alshikh Ali"], prs: 4, commits: 8,
-      status: [D,D,D,D,O,O,O,O,O,O] },
-    { id: 4, members: ["Fabian Röhrl", "Alexander Brull", "Göksel Caliskan", "Svenja Niese"], prs: 6, commits: 11,
-      status: [D,D,D,D,D,D,R,O,O,O] },
+    { id: 1, color: "#1f9d8f", members: ["Miriam Sygusch", "Hanjo Winter", "Ibrahim El Rayan"], prs: 6, commits: 13,
+      status: [D,D,D,D,D,D,O,O,O,O],
+      closes: ["2026-12-02T09:11:24Z","2026-12-02T09:38:56Z","2026-12-02T10:41:12Z","2026-12-02T12:35:40Z","2026-12-02T13:16:46Z","2026-12-02T13:33:17Z"] },
+    { id: 2, color: "#e0813a", members: ["Antonio Danila", "Valerii Monakov", "Adria Gomez", "Kristin Bäßler"], prs: 7, commits: 20,
+      status: [D,D,D,D,D,D,D,O,O,O], lead: true,
+      closes: ["2026-12-02T09:38:39Z","2026-12-02T09:56:56Z","2026-12-02T09:57:05Z","2026-12-02T12:17:53Z","2026-12-02T12:17:56Z","2026-12-02T14:18:47Z","2026-12-02T15:23:56Z"] },
+    { id: 3, color: "#6f6bd6", members: ["Maximilian Wilhelm", "Kevin Kirchmeer", "Erol Szontkowski", "Bilal Alshikh Ali"], prs: 4, commits: 8,
+      status: [D,D,D,D,O,O,O,O,O,O],
+      closes: ["2026-12-02T09:10:19Z","2026-12-02T10:11:12Z","2026-12-02T10:45:09Z","2026-12-02T11:17:09Z"] },
+    { id: 4, color: "#c64b7a", members: ["Fabian Röhrl", "Alexander Brull", "Göksel Caliskan", "Svenja Niese"], prs: 6, commits: 11,
+      status: [D,D,D,D,D,D,R,O,O,O],
+      closes: ["2026-12-02T09:51:17Z","2026-12-02T10:03:09Z","2026-12-02T10:59:29Z","2026-12-02T12:29:06Z","2026-12-02T12:59:53Z","2026-12-02T13:22:05Z","2026-12-03T08:16:27Z"] },
   ];
   const sym = { done: "✓", review: "◴", open: "" };
   const cls = { done: "s-done", review: "s-review", open: "s-open" };
@@ -289,7 +312,7 @@
       : g.idle ? '<span class="idle-badge">nicht gestartet</span>' : "";
     return `<article class="card ${g.lead ? "lead" : ""}">
       <div class="card-top"><h3>Gruppe ${g.id}</h3>${badge}</div>
-      <div class="prog"><i style="width:${pct}%"></i></div>
+      <div class="prog"><i style="width:${pct}%;background:${g.color}"></i></div>
       <div class="prog-label"><b>${done}</b> von 10 Tickets</div>
       <ul class="members">${mem}</ul>
       <div class="card-stats">
@@ -301,19 +324,63 @@
   }).join("");
 
   // --- Balken ---
-  function bars(elId, key, klass) {
+  function bars(elId, key) {
     const max = Math.max(...groups.map(g => g[key]), 1);
     document.getElementById(elId).innerHTML = groups.map(g => {
       const w = Math.round(g[key] / max * 100);
       return `<div class="barrow">
         <span class="glabel">Gruppe ${g.id}</span>
-        <span class="track"><i class="${klass}" style="width:${g[key] ? Math.max(w, 3) : 0}%"></i></span>
+        <span class="track"><i style="width:${g[key] ? Math.max(w, 3) : 0}%;background:${g.color}"></i></span>
         <span class="val">${g[key]}</span>
       </div>`;
     }).join("");
   }
-  bars("pr-bars", "prs", "c-pr");
-  bars("commit-bars", "commits", "c-commit");
+  bars("pr-bars", "prs");
+  bars("commit-bars", "commits");
+
+  // --- Verlauf (Liniendiagramm) ---
+  function renderChart() {
+    const W = 820, H = 360, m = { l: 44, r: 16, t: 16, b: 40 };
+    const pw = W - m.l - m.r, ph = H - m.t - m.b, yMax = 7, HOUR = 3600000;
+    const cet = iso => Date.parse(iso) + HOUR;           // MEZ = UTC + 1 h
+    const xMin = Date.UTC(2026, 11, 2, 9, 30);
+    const xMax = Date.UTC(2026, 11, 3, 10, 30);
+    const X = t => m.l + (t - xMin) / (xMax - xMin) * pw;
+    const Y = v => m.t + ph - v / yMax * ph;
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.getElementById("chart");
+    const el = (name, attrs, text) => {
+      const n = document.createElementNS(NS, name);
+      for (const k in attrs) n.setAttribute(k, attrs[k]);
+      if (text != null) n.textContent = text;
+      svg.appendChild(n);
+      return n;
+    };
+    for (let v = 0; v <= yMax; v++) {
+      el("line", { class: "grid", x1: m.l, y1: Y(v), x2: W - m.r, y2: Y(v) });
+      el("text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end", class: "ylabel" }, v);
+    }
+    let prevDay = null;
+    for (let t = Date.UTC(2026, 11, 2, 10, 0); t <= xMax; t += 4 * HOUR) {
+      const d = new Date(t), hh = String(d.getUTCHours()).padStart(2, "0"), day = d.getUTCDate();
+      const label = (prevDay === null || day !== prevDay) ? `${day}.${d.getUTCMonth() + 1}. ${hh}:00` : `${hh}:00`;
+      prevDay = day;
+      el("line", { class: "grid", x1: X(t), y1: m.t, x2: X(t), y2: m.t + ph });
+      el("text", { x: X(t), y: H - 14, "text-anchor": "middle" }, label);
+    }
+    groups.forEach(g => {
+      const pts = [[xMin, 0]]; let c = 0;
+      g.closes.slice().sort().forEach(iso => { const t = cet(iso); pts.push([t, c]); c++; pts.push([t, c]); });
+      pts.push([xMax, c]);
+      const d = pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join(" ");
+      el("path", { class: "ser", d, stroke: g.color });
+      el("circle", { cx: X(xMax), cy: Y(c), r: 3.6, fill: g.color });
+    });
+    document.getElementById("chart-legend").innerHTML = groups.map(g =>
+      `<span><i class="dot" style="background:${g.color}"></i> Gruppe ${g.id} · <b style="color:var(--ink);font-variant-numeric:tabular-nums">${doneCount(g)}</b></span>`
+    ).join("");
+  }
+  renderChart();
 </script>
 </body>
 </html>
