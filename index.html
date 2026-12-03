@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Länder-Explorer · Projektergebnisse</title>
+<style>
+  /* Reset (ersetzt das Artifact-Grundgerüst) */
+  html { color-scheme: light; }
+  body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+
+  /* Layout: Kopfzeile + Feature-Matrix als Hero, darunter Gruppen-Karten und ein Prozess-Streifen (PRs/Commits). */
+  :root {
+    --bg: #eef1f4;
+    --surface: #ffffff;
+    --surface-2: #f4f6f8;
+    --ink: #14212e;
+    --muted: #5b6b7a;
+    --line: #d7dde3;
+    --accent: #0e7c86;
+    --accent-soft: #0e7c8618;
+    --sand: #b5652f;
+    --good: #1f9d6b;
+    --good-soft: #1f9d6b1f;
+    --warn: #c8871c;
+    --warn-soft: #c8871c22;
+    --open: #9aa7b4;
+    --open-soft: #9aa7b41f;
+    --shadow: 0 1px 2px #14212e0d, 0 8px 24px #14212e0f;
+    --display: "Fraunces", Georgia, serif;
+    --body: "IBM Plex Sans", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e151d;
+      --surface: #16212d;
+      --surface-2: #1b2836;
+      --ink: #e7eef4;
+      --muted: #94a5b4;
+      --line: #28384a;
+      --accent: #33b8c3;
+      --accent-soft: #33b8c322;
+      --sand: #e0995c;
+      --good: #35c08a;
+      --good-soft: #35c08a26;
+      --warn: #e7b24b;
+      --warn-soft: #e7b24b26;
+      --open: #4e6072;
+      --open-soft: #4e607233;
+      --shadow: 0 1px 2px #0006, 0 10px 30px #0004;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e151d;
+    --surface: #16212d;
+    --surface-2: #1b2836;
+    --ink: #e7eef4;
+    --muted: #94a5b4;
+    --line: #28384a;
+    --accent: #33b8c3;
+    --accent-soft: #33b8c322;
+    --sand: #e0995c;
+    --good: #35c08a;
+    --good-soft: #35c08a26;
+    --warn: #e7b24b;
+    --warn-soft: #e7b24b26;
+    --open: #4e6072;
+    --open-soft: #4e607233;
+    --shadow: 0 1px 2px #0006, 0 10px 30px #0004;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); line-height: 1.5; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-block: 2.2rem 3rem; padding-inline: clamp(16px, 4vw, 40px); }
+
+  /* --- Kopf --- */
+  header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; border-bottom: 2px solid var(--ink); padding-bottom: 1.1rem; }
+  .eyebrow { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 .35rem; }
+  h1 { font-family: var(--display); font-weight: 600; font-size: clamp(2.1rem, 5vw, 3.1rem); line-height: 1.02; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+  h1 .map { font-style: italic; color: var(--accent); }
+  .sub { color: var(--muted); margin: .5rem 0 0; max-width: 46ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .pill { font-size: .78rem; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); padding: .3rem .7rem; border-radius: 999px; white-space: nowrap; }
+  .pill strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  section { margin-top: 2.5rem; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  h2 { font-family: var(--display); font-weight: 600; font-size: 1.5rem; margin: 0; letter-spacing: -.01em; }
+  .sec-note { color: var(--muted); font-size: .85rem; }
+
+  /* --- Matrix --- */
+  .matrix-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 640px; }
+  th, td { text-align: center; padding: .55rem .5rem; border-bottom: 1px solid var(--line); }
+  thead th { position: sticky; top: 0; background: var(--surface); z-index: 2; font-size: .9rem; padding-block: .9rem; }
+  thead th.lead-group { color: var(--accent); }
+  th.ticket, td.ticket { text-align: left; min-width: 230px; font-weight: 500; padding-left: 1.1rem; white-space: nowrap; }
+  td.ticket .tk-ico { display: inline-block; width: 1.5rem; }
+  td.ticket .tag { font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; color: var(--sand); border: 1px solid var(--sand); border-radius: 5px; padding: .05rem .3rem; margin-left: .4rem; vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: none; }
+  .phase-row td { text-align: left; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); background: var(--surface-2); padding: .4rem 1.1rem; font-weight: 600; }
+  td.grp { font-variant-numeric: tabular-nums; }
+  .cell { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 8px; font-size: 1rem; }
+  .s-done { background: var(--good-soft); color: var(--good); }
+  .s-review { background: var(--warn-soft); color: var(--warn); }
+  .s-open { background: var(--open-soft); color: var(--open); }
+  .score { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .score small { color: var(--muted); font-weight: 400; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 1.1rem; margin-top: .9rem; font-size: .83rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: .45rem; }
+  .dot { width: .95rem; height: .95rem; border-radius: 5px; display: inline-block; }
+
+  /* --- Gruppen-Karten --- */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 1rem; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.1rem 1.2rem; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: .7rem; }
+  .card.lead { border-color: var(--accent); box-shadow: var(--shadow), 0 0 0 1px var(--accent); }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+  .card h3 { font-family: var(--display); font-size: 1.15rem; margin: 0; font-weight: 600; }
+  .lead-badge { font-size: .64rem; letter-spacing: .08em; text-transform: uppercase; background: var(--accent); color: #fff; padding: .2rem .45rem; border-radius: 6px; font-weight: 600; }
+  .idle-badge { font-size: .64rem; letter-spacing: .08em; text-transform: uppercase; background: var(--open-soft); color: var(--muted); padding: .2rem .45rem; border-radius: 6px; font-weight: 600; }
+  .prog { height: 7px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .prog > i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+  .prog-label { font-size: .8rem; color: var(--muted); margin-top: -.25rem; }
+  .prog-label b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .members { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .18rem; font-size: .87rem; }
+  .members li::before { content: "·"; color: var(--accent); margin-right: .45rem; font-weight: 700; }
+  .members li.empty::before { content: ""; margin: 0; }
+  .members li.empty { color: var(--muted); font-style: italic; }
+  .card-stats { display: flex; gap: 1.2rem; border-top: 1px solid var(--line); padding-top: .7rem; margin-top: auto; }
+  .stat .n { font-family: var(--display); font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+  .stat .l { font-size: .7rem; color: var(--muted); letter-spacing: .04em; }
+  .repo { font-size: .8rem; color: var(--accent); text-decoration: none; word-break: break-all; }
+  .repo:hover { text-decoration: underline; }
+
+  /* --- Prozess --- */
+  .bars { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+  .bar-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.3rem 1.4rem; box-shadow: var(--shadow); min-width: 0; }
+  .bar-panel h3 { margin: 0 0 .2rem; font-size: 1rem; }
+  .bar-panel .cap { color: var(--muted); font-size: .8rem; margin: 0 0 1rem; }
+  .barrow { display: grid; grid-template-columns: 4.5rem 1fr 2.2rem; align-items: center; gap: .7rem; margin-bottom: .6rem; }
+  .barrow .glabel { font-size: .85rem; color: var(--muted); }
+  .track { height: 1.3rem; background: var(--surface-2); border-radius: 6px; overflow: hidden; }
+  .track > i { display: block; height: 100%; border-radius: 6px; }
+  .track > i.c-pr { background: var(--accent); }
+  .track > i.c-commit { background: var(--sand); }
+  .barrow .val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; font-size: .9rem; }
+
+  footer { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1rem; color: var(--muted); font-size: .78rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+
+  @media (max-width: 680px) {
+    .bars { grid-template-columns: 1fr; }
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Projektwoche · Batch CODING-26-02</p>
+      <h1>Länder-<span class="map">Explorer</span></h1>
+      <p class="sub">Full-Stack-App (Postgres · Express · React) nach dem Schichten-Muster — die Ergebnisse der fünf Gruppen auf einen Blick.</p>
+    </div>
+    <div class="meta">
+      <span class="pill"><strong>5</strong> Gruppen</span>
+      <span class="pill"><strong>10</strong> Tickets</span>
+      <span class="pill"><strong>23</strong> gemergte PRs</span>
+      <span class="pill">Stand <strong>03.12.</strong></span>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <h2>Feature-Matrix</h2>
+      <span class="sec-note">Jedes Ticket geht durch alle Schichten (Router → Controller → Service → Repository → Frontend).</span>
+    </div>
+    <div class="matrix-scroll">
+      <table id="matrix"></table>
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--good)"></i> fertig &amp; gemergt</span>
+      <span><i class="dot" style="background:var(--warn)"></i> PR in Review</span>
+      <span><i class="dot" style="background:var(--open)"></i> offen</span>
+      <span style="margin-left:auto"><i class="tag" style="color:var(--sand);border:1px solid var(--sand);border-radius:5px;padding:.05rem .3rem">neu</i> heute ergänzt (Zusatz-Tickets)</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Die Gruppen</h2>
+      <span class="sec-note">Fortschritt = erledigte der 10 Tickets.</span>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Zusammenarbeit</h2>
+      <span class="sec-note">Workflow-Lernziel: jeder Merge via Pull Request + 2 Approvals.</span>
+    </div>
+    <div class="bars">
+      <div class="bar-panel">
+        <h3>Gemergte Pull Requests</h3>
+        <p class="cap">Zusammengeführte Beiträge pro Gruppe</p>
+        <div id="pr-bars"></div>
+      </div>
+      <div class="bar-panel">
+        <h3>Commits</h3>
+        <p class="cap">Summe über alle Teammitglieder (ohne Setup-Commit)</p>
+        <div id="commit-bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Quelle: GitHub-Organisation Coding-26-02-WEB · geschlossene Issues &amp; gemergte PRs, Stand 03.12.2026</span>
+    <span>Länder-Explorer · WEB M4 Backend</span>
+  </footer>
+</div>
+
+<script>
+  const D = "done", R = "review", O = "open";
+  const tickets = [
+    { ico: "🗄️", label: "Schema &amp; Seed", phase: "Fundament" },
+    { ico: "📦", label: "Express: GET /countries (Fake)", phase: "Fundament" },
+    { ico: "🔌", label: "Liste anschließen (FE + DB)", phase: "Fundament" },
+    { ico: "🔎", label: "Suche &amp; Region-Filter", phase: "Features" },
+    { ico: "🪪", label: "Land nach ID", phase: "Features" },
+    { ico: "🎲", label: "Zufälliges Land", phase: "Features" },
+    { ico: "🏆", label: "Top 10", phase: "Features" },
+    { ico: "🌍", label: "Regionen-Liste", phase: "Features", neu: true },
+    { ico: "📊", label: "Statistik pro Region", phase: "Features", neu: true },
+    { ico: "🧭", label: "Bevölkerungsdichte Top 10", phase: "Features", neu: true },
+  ];
+  const groups = [
+    { id: 1, members: ["Miriam Sygusch", "Hanjo Winter", "Ibrahim El Rayan"], prs: 6, commits: 13,
+      status: [D,D,D,D,D,D,O,O,O,O] },
+    { id: 2, members: ["Antonio Danila", "Valerii Monakov", "Adria Gomez", "Kristin Bäßler"], prs: 7, commits: 20,
+      status: [D,D,D,D,D,D,D,O,O,O], lead: true },
+    { id: 3, members: ["Maximilian Wilhelm", "Kevin Kirchmeer", "Erol Szontkowski", "Bilal Alshikh Ali"], prs: 4, commits: 8,
+      status: [D,D,D,D,O,O,O,O,O,O] },
+    { id: 4, members: ["Fabian Röhrl", "Alexander Brull", "Göksel Caliskan", "Svenja Niese"], prs: 6, commits: 11,
+      status: [D,D,D,D,D,D,R,O,O,O] },
+    { id: 5, members: [], prs: 0, commits: 0,
+      status: [O,O,O,O,O,O,O,O,O,O], idle: true },
+  ];
+  const sym = { done: "✓", review: "◴", open: "" };
+  const cls = { done: "s-done", review: "s-review", open: "s-open" };
+  const doneCount = g => g.status.filter(s => s === D).length;
+
+  // --- Matrix ---
+  const mt = document.getElementById("matrix");
+  let head = '<thead><tr><th class="ticket">Ticket</th>';
+  groups.forEach(g => head += `<th class="${g.lead ? "lead-group" : ""}">Gruppe ${g.id}</th>`);
+  head += "</tr></thead>";
+  let body = "<tbody>", lastPhase = null;
+  tickets.forEach((t, i) => {
+    if (t.phase !== lastPhase) {
+      body += `<tr class="phase-row"><td colspan="${groups.length + 1}">${t.phase}</td></tr>`;
+      lastPhase = t.phase;
+    }
+    body += `<tr><td class="ticket"><span class="tk-ico">${t.ico}</span>${t.label}${t.neu ? '<span class="tag">neu</span>' : ""}</td>`;
+    groups.forEach(g => {
+      const s = g.status[i];
+      body += `<td class="grp"><span class="cell ${cls[s]}">${sym[s]}</span></td>`;
+    });
+    body += "</tr>";
+  });
+  body += '<tr><td class="ticket" style="font-weight:600">Erledigt</td>';
+  groups.forEach(g => body += `<td class="grp score">${doneCount(g)}<small>/10</small></td>`);
+  body += "</tr></tbody>";
+  mt.innerHTML = head + body;
+
+  // --- Karten ---
+  const cardWrap = document.getElementById("cards");
+  cardWrap.innerHTML = groups.map(g => {
+    const done = doneCount(g);
+    const pct = Math.round(done / tickets.length * 100);
+    const mem = g.members.length
+      ? g.members.map(m => `<li>${m}</li>`).join("")
+      : '<li class="empty">noch keine Mitglieder</li>';
+    const badge = g.lead ? '<span class="lead-badge">am weitesten</span>'
+      : g.idle ? '<span class="idle-badge">nicht gestartet</span>' : "";
+    return `<article class="card ${g.lead ? "lead" : ""}">
+      <div class="card-top"><h3>Gruppe ${g.id}</h3>${badge}</div>
+      <div class="prog"><i style="width:${pct}%"></i></div>
+      <div class="prog-label"><b>${done}</b> von 10 Tickets</div>
+      <ul class="members">${mem}</ul>
+      <div class="card-stats">
+        <div class="stat"><div class="n">${g.prs}</div><div class="l">PRs</div></div>
+        <div class="stat"><div class="n">${g.commits}</div><div class="l">Commits</div></div>
+      </div>
+      <a class="repo" href="https://github.com/Coding-26-02-WEB/gruppenprojekt-gruppe-${g.id}" target="_blank" rel="noopener">github.com/…/gruppe-${g.id}</a>
+    </article>`;
+  }).join("");
+
+  // --- Balken ---
+  function bars(elId, key, klass) {
+    const max = Math.max(...groups.map(g => g[key]), 1);
+    document.getElementById(elId).innerHTML = groups.map(g => {
+      const w = Math.round(g[key] / max * 100);
+      return `<div class="barrow">
+        <span class="glabel">Gruppe ${g.id}</span>
+        <span class="track"><i class="${klass}" style="width:${g[key] ? Math.max(w, 3) : 0}%"></i></span>
+        <span class="val">${g[key]}</span>
+      </div>`;
+    }).join("");
+  }
+  bars("pr-bars", "prs", "c-pr");
+  bars("commit-bars", "commits", "c-commit");
+</script>
+</body>
+</html>
