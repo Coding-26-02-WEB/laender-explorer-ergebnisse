@@ -149,6 +149,10 @@
   .track > i.c-pr { background: var(--accent); }
   .track > i.c-commit { background: var(--sand); }
   .barrow .val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; font-size: .9rem; }
+  .barrow.person { grid-template-columns: 9rem 1fr 2.2rem; }
+  .barrow.person .glabel { color: var(--ink); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .barrow.person .glabel .rank { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: .1rem; }
+  .barrow.person .glabel small { color: var(--muted); font-weight: 400; margin-left: .3rem; }
 
   /* --- Verlauf-Diagramm --- */
   .chart-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.3rem 1.3rem; box-shadow: var(--shadow); }
@@ -209,8 +213,8 @@
     <div class="meta">
       <span class="pill"><strong>4</strong> Gruppen</span>
       <span class="pill"><strong>14</strong> Tickets</span>
-      <span class="pill"><strong>51</strong> gemergte PRs</span>
-      <span class="pill">Stand <strong>03.12.</strong></span>
+      <span class="pill"><strong>53</strong> gemergte PRs</span>
+      <span class="pill">Stand <strong>04.12.</strong></span>
     </div>
   </header>
 
@@ -267,6 +271,25 @@
     </div>
   </section>
 
+  <section>
+    <div class="sec-head">
+      <h2>Beiträge pro Person</h2>
+      <span class="sec-note">Über alle vier Gruppen-Repos — Top 4 nach Commits und nach erteilten PR-Approvals.</span>
+    </div>
+    <div class="bars">
+      <div class="bar-panel">
+        <h3>Meiste Commits</h3>
+        <p class="cap">Commits auf <code>main</code> (ohne Setup-Commit)</p>
+        <div id="commit-top"></div>
+      </div>
+      <div class="bar-panel">
+        <h3>Meiste PR-Approvals</h3>
+        <p class="cap">Erteilte „Approve"-Reviews auf Pull Requests</p>
+        <div id="approval-top"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="replay-cta" id="replay-cta">
     <button class="replay-btn" id="race-toggle">▶ Fortschritt als Rennen abspielen</button>
     <p class="replay-hint">Der Ticket-Fortschritt aller Gruppen über die zwei Projekttage — als animiertes Rennen.</p>
@@ -285,7 +308,7 @@
   </section>
 
   <footer>
-    <span>Quelle: GitHub-Organisation Coding-26-02-WEB · geschlossene Issues &amp; gemergte PRs, Stand 03.12.2026</span>
+    <span>Quelle: GitHub-Organisation Coding-26-02-WEB · geschlossene Issues &amp; gemergte PRs, Stand 04.12.2026</span>
     <span>Länder-Explorer · WEB M4 Backend</span>
   </footer>
 </div>
@@ -309,16 +332,16 @@
     { ico: "⭐", label: "Favoriten", phase: "Features" },
   ];
   const groups = [
-    { id: 1, color: "#1f9d8f", members: ["Miriam", "Hanjo", "Ibrahim"], prs: 15, commits: 35,
-      status: [D,D,D,D,D,D,D,D,D,D,D,O,D,O],
-      closes: ["2026-12-02T09:11:24Z","2026-12-02T09:38:56Z","2026-12-02T10:41:12Z","2026-12-02T12:35:40Z","2026-12-02T13:16:46Z","2026-12-02T13:33:17Z","2026-12-03T09:53:18Z","2026-12-03T10:10:32Z","2026-12-03T11:05:50Z","2026-12-03T11:31:45Z","2026-12-03T13:46:15Z","2026-12-03T16:13:03Z"] },
+    { id: 1, color: "#1f9d8f", members: ["Miriam", "Hanjo", "Ibrahim"], prs: 16, commits: 37,
+      status: [D,D,D,D,D,D,D,D,D,D,D,O,D,D],
+      closes: ["2026-12-02T09:11:24Z","2026-12-02T09:38:56Z","2026-12-02T10:41:12Z","2026-12-02T12:35:40Z","2026-12-02T13:16:46Z","2026-12-02T13:33:17Z","2026-12-03T09:53:18Z","2026-12-03T10:10:32Z","2026-12-03T11:05:50Z","2026-12-03T11:31:45Z","2026-12-03T13:46:15Z","2026-12-03T16:13:03Z","2026-12-04T07:44:59Z"] },
     { id: 2, color: "#e0813a", members: ["Antonio", "Valerii", "Adria", "Kristin"], prs: 10, commits: 28,
       status: [D,D,D,D,D,D,D,D,R,D,O,O,O,O],
       closes: ["2026-12-02T09:38:39Z","2026-12-02T09:56:56Z","2026-12-02T09:57:05Z","2026-12-02T12:17:53Z","2026-12-02T12:17:56Z","2026-12-02T14:18:47Z","2026-12-02T15:23:56Z","2026-12-03T09:36:00Z","2026-12-03T12:52:41Z"] },
     { id: 3, color: "#6f6bd6", members: ["Maximilian", "Kevin", "Erol", "Bilal"], prs: 12, commits: 24,
       status: [D,D,D,D,D,D,D,D,D,D,D,O,O,O],
       closes: ["2026-12-02T09:10:19Z","2026-12-02T10:11:12Z","2026-12-02T10:45:09Z","2026-12-02T11:17:09Z","2026-12-03T08:48:15Z","2026-12-03T10:16:28Z","2026-12-03T11:24:42Z","2026-12-03T11:36:38Z","2026-12-03T12:43:16Z","2026-12-03T13:35:51Z","2026-12-03T14:22:55Z"] },
-    { id: 4, color: "#c64b7a", members: ["Fabian", "Alexander", "Göksel", "Svenja"], prs: 14, commits: 37, lead: true,
+    { id: 4, color: "#c64b7a", members: ["Fabian", "Alexander", "Göksel", "Svenja"], prs: 15, commits: 41, lead: true,
       status: [D,D,D,D,D,D,D,D,D,D,D,D,D,D],
       closes: ["2026-12-02T09:51:17Z","2026-12-02T10:03:09Z","2026-12-02T10:59:29Z","2026-12-02T12:29:06Z","2026-12-02T12:59:53Z","2026-12-02T13:22:05Z","2026-12-03T08:16:27Z","2026-12-03T08:57:53Z","2026-12-03T11:04:28Z","2026-12-03T12:15:46Z","2026-12-03T13:31:23Z","2026-12-03T13:58:38Z","2026-12-03T14:36:46Z","2026-12-03T14:43:49Z"] },
   ];
@@ -387,13 +410,41 @@
   bars("pr-bars", "prs");
   bars("commit-bars", "commits");
 
+  // --- Top 4 pro Person (über alle Repos) ---
+  const topCommits = [
+    { name: "Svenja", group: 4, value: 22 },
+    { name: "Hanjo", group: 1, value: 18 },
+    { name: "Adria", group: 2, value: 17 },
+    { name: "Göksel", group: 4, value: 14 },
+  ];
+  const topApprovals = [
+    { name: "Miriam", group: 1, value: 18 },
+    { name: "Ibrahim", group: 1, value: 16 },
+    { name: "Göksel", group: 4, value: 13 },
+    { name: "Fabian", group: 4, value: 10 },
+  ];
+  function peopleBars(elId, data) {
+    const max = Math.max(...data.map(p => p.value), 1);
+    document.getElementById(elId).innerHTML = data.map((p, i) => {
+      const color = (groups.find(g => g.id === p.group) || {}).color || "var(--accent)";
+      const w = Math.round(p.value / max * 100);
+      return `<div class="barrow person">
+        <span class="glabel"><span class="rank">${i + 1}.</span> ${p.name} <small>G${p.group}</small></span>
+        <span class="track"><i style="width:${Math.max(w, 3)}%;background:${color}"></i></span>
+        <span class="val">${p.value}</span>
+      </div>`;
+    }).join("");
+  }
+  peopleBars("commit-top", topCommits);
+  peopleBars("approval-top", topApprovals);
+
   // --- Verlauf (Liniendiagramm) ---
   function renderChart() {
     const W = 820, H = 360, m = { l: 44, r: 16, t: 16, b: 40 };
     const pw = W - m.l - m.r, ph = H - m.t - m.b, yMax = 14, HOUR = 3600000;
     const cet = iso => Date.parse(iso) + HOUR;           // MEZ = UTC + 1 h
     const xMin = Date.UTC(2026, 11, 2, 9, 30);
-    const xMax = Date.UTC(2026, 11, 3, 18, 0);
+    const xMax = Date.UTC(2026, 11, 4, 9, 0);
     const X = t => m.l + (t - xMin) / (xMax - xMin) * pw;
     const Y = v => m.t + ph - v / yMax * ph;
     const NS = "http://www.w3.org/2000/svg";
@@ -435,7 +486,7 @@
   (function () {
     const HOUR = 3600000;
     const tMin = Date.UTC(2026, 11, 2, 9, 30);     // erster Merge-Vormittag (MEZ)
-    const tMax = Date.UTC(2026, 11, 3, 18, 0);     // Ende Tag 2
+    const tMax = Date.UTC(2026, 11, 4, 9, 0);      // letzter Merge am Morgen Tag 3
     const DURATION = 26000;                         // ~26 s für die ~30 h Timeline
     const cet = iso => Date.parse(iso) + HOUR;      // MEZ = UTC + 1 h
     const times = groups.map(g => g.closes.slice().map(cet).sort((a, b) => a - b));
